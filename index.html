@@ -1012,6 +1012,85 @@
   .hero-ghost-btn { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.55); }
   .hero-ghost-btn:hover { background: #fff; color: var(--dark); }
   @media (max-width: 480px) { #landing .btn-inner { width: 160px; } }
+
+  /* ── PHONES: menu becomes a 2-row grid; header grows to cover it (desktop unchanged) ── */
+  @media (max-width: 600px) {
+    .topbar { padding: 0.8rem 0.9rem; }
+    .topbar .menu-actions { row-gap: 0.55rem; }
+    .top-tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); width: 100%;
+      overflow: visible; border-radius: 16px; padding: 0.35rem; gap: 0.3rem;
+    }
+    .top-tab-dd { display: contents; }
+    .top-tab-menu { display: none; }
+    .top-tab {
+      text-align: center; white-space: normal; line-height: 1.2;
+      font-size: 0.6rem; letter-spacing: 0.06em; padding: 0.62rem 0.25rem; border-radius: 11px;
+    }
+    .services-nav { min-height: var(--topbar-h, 150px); align-items: flex-start; padding: 0.8rem 0.9rem; }
+    .services-back { margin-top: 0.7rem; }
+    .hero-overlay-text { padding-top: 4.2rem; }
+  }
+
+  /* ── FIX: services hero grows to fit its text (no cut-off headline/buttons) ── */
+  .services-hero-full .services-hero-graphic {
+    height: auto; min-height: min(88vh, 820px);
+    display: flex; align-items: center;
+  }
+  .services-hero-full .services-hero-graphic canvas,
+  .services-hero-full .services-hero-graphic video { position: absolute; inset: 0; }
+  .hero-overlay-text {
+    position: relative; top: auto; left: auto; right: auto; transform: none;
+    width: 100%; max-width: 920px;
+    padding: 5.5rem clamp(1.5rem, 6vw, 6rem) 4.5rem;
+  }
+  .hero-overlay-text h1 { font-size: clamp(2.1rem, 4.6vw, 4.2rem); }
+  @media (max-width: 860px) {
+    .services-hero-full .services-hero-graphic { min-height: 0; }
+    .hero-overlay-text { padding: 6.5rem 1.4rem 3.5rem; }
+    .hero-overlay-text h1 { font-size: clamp(1.9rem, 8.5vw, 2.6rem); }
+    .hero-overlay-text p { font-size: 1.05rem; }
+    .hero-overlay-btns button { flex: 1 1 100%; }
+  }
+
+  /* ── SHOP COMING SOON ── */
+  .soon-panel {
+    background: radial-gradient(ellipse at 70% 0%, #0d3557 0%, #061a2e 55%, #030b16 100%);
+    border-radius: 16px; padding: clamp(2rem, 5vw, 3.2rem) 1.5rem; text-align: center; color: #fff;
+    box-shadow: 0 20px 50px rgba(3,11,22,0.25);
+  }
+  .soon-kicker { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.35em; text-transform: uppercase; color: hsl(130,60%,55%); }
+  .soon-count { display: flex; justify-content: center; gap: clamp(0.5rem, 2.5vw, 1.4rem); margin: 1.6rem 0 1.2rem; }
+  .soon-unit { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; }
+  .soon-digits {
+    font-family: 'Syne', sans-serif; font-weight: 800; font-variant-numeric: tabular-nums;
+    font-size: clamp(1.9rem, 7vw, 3.6rem); line-height: 1; min-width: 2.2ch;
+    padding: 0.9rem clamp(0.6rem, 2vw, 1.1rem); border-radius: 10px;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(160,210,255,0.2);
+    box-shadow: inset 0 0 24px rgba(80,160,255,0.12), 0 0 24px rgba(80,160,255,0.08);
+    text-shadow: 0 0 18px rgba(140,200,255,0.55);
+  }
+  .soon-unit span { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(255,255,255,0.6); }
+  .soon-note { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: rgba(255,255,255,0.75); }
+
+  /* ── CRM GO EXPLANATION ── */
+  #crmgoPage .crm-explain h2 { color: #fff; }
+  #crmgoPage .crm-explain .sub { max-width: 780px; font-size: 1.2rem; line-height: 1.65; }
+  .crm-who { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem; }
+  .crm-steps { list-style: none; counter-reset: s; display: grid; gap: 0.8rem; margin-top: 1rem; max-width: 820px; }
+  .crm-steps li {
+    counter-increment: s; position: relative; padding: 1.1rem 1.2rem 1.1rem 4rem;
+    background: rgba(17,33,42,0.55); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px;
+    font-family: 'Cormorant Garamond', serif; font-size: 1.12rem; color: rgba(255,255,255,0.85); line-height: 1.5;
+  }
+  .crm-steps li::before {
+    content: counter(s); position: absolute; left: 1.1rem; top: 50%; transform: translateY(-50%);
+    width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center;
+    background: var(--yellow); color: #111; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 0.9rem;
+  }
+  .crm-steps b { font-family: 'Syne', sans-serif; color: #fff; font-size: 0.95rem; }
+  @media (max-width: 900px) { .crm-who { grid-template-columns: 1fr; } }
+  [hidden] { display: none !important; }
 </style>
 </head>
 <body>
@@ -1308,7 +1387,7 @@
           <h3>Shop our store</h3>
           <p>Tech gear and more — available on the marketplaces you already use.</p>
           <div class="plat"><span>Amazon</span><span>eBay</span><span>TikTok Shop</span></div>
-          <div class="go">Browse products →</div>
+          <div class="go">Coming soon · Learn more →</div>
         </div>
         <div class="mkt-card" data-page="internet">
           <span class="services-hero-label" style="margin:0">Internet &amp; Wi-Fi</span>
@@ -1339,24 +1418,48 @@
     </nav>
     <div class="services-hero" style="padding-bottom:2.5rem">
       <span class="services-hero-label">SW Shop</span>
-      <h1>Shop <em>Our</em> Store</h1>
-      <p style="margin-bottom:0">Tech gear and more. Every item is sold through trusted marketplaces — choose the one you like to shop on.</p>
-      <div class="shop-platforms">
+      <h1>Our Store Is <em>Coming Soon</em></h1>
+      <p style="margin-bottom:0">We're stocking the shelves. The SW Shop will offer tech gear and everyday finds at good prices, sold through the marketplaces you already trust.</p>
+      <div class="shop-platforms" id="shopLiveLinks" hidden>
         <!-- Replace # with your store links -->
         <a class="outline-btn" href="#" target="_blank" rel="noopener">Amazon Store ↗</a>
         <a class="outline-btn" href="#" target="_blank" rel="noopener">eBay Store ↗</a>
         <a class="outline-btn" href="#" target="_blank" rel="noopener">TikTok Shop ↗</a>
       </div>
     </div>
-    <div class="page-section">
+    <!-- COMING SOON (shown while SHOP_LIVE = false) -->
+    <div id="shopSoon">
+      <div class="page-section" style="padding-bottom:1.5rem">
+        <div class="soon-panel">
+          <span class="soon-kicker">Launch countdown</span>
+          <div class="soon-count" aria-label="Launch date to be announced">
+            <div class="soon-unit"><div class="soon-digits" data-roll="days">--</div><span>Days</span></div>
+            <div class="soon-unit"><div class="soon-digits" data-roll="hours">--</div><span>Hours</span></div>
+            <div class="soon-unit"><div class="soon-digits" data-roll="mins">--</div><span>Minutes</span></div>
+            <div class="soon-unit"><div class="soon-digits" data-roll="secs">--</div><span>Seconds</span></div>
+          </div>
+          <p class="soon-note">Launch date to be announced. Check back soon.</p>
+        </div>
+      </div>
+      <div class="page-section" style="padding-top:1.5rem">
+        <div class="cards-3" style="margin-top:0">
+          <div class="plain-card"><h4>What we'll sell</h4><p>Tech gear first: networking equipment, accessories, and the tools we use every day. Plus practical everyday items at a good price.</p></div>
+          <div class="plain-card"><h4>Where you'll buy</h4><p>Every item will be listed on <b>Amazon</b>, with many also on <b>eBay</b> and <b>TikTok Shop</b>, so you can check out on the marketplace you trust.</p></div>
+          <div class="plain-card"><h4>How it works</h4><p>Browse here, then click through to buy. Our stock is limited, so when an item sells out on one marketplace, it's sold out everywhere.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIVE STORE (shown when SHOP_LIVE = true) -->
+    <div class="page-section" id="shopLive" hidden>
       <div class="shop-filters" id="shopFilters"></div>
       <div class="shop-grid" id="shopGrid"></div>
       <p class="fine">Some items may not be available on every platform. When an item sells out on one platform, it's sold out everywhere.</p>
     </div>
     <div class="services-cta">
-      <h2>Questions About an Order?</h2>
-      <p>Reach out and we'll get back to you within 24 hours.</p>
-      <button class="services-cta-btn" data-page="contact">Contact Us</button>
+      <h2 id="shopCtaTitle">Want to Know When We Launch?</h2>
+      <p id="shopCtaText">Send us a message and we'll let you know when the store opens.</p>
+      <button class="services-cta-btn" data-page="contact" data-subject="Shop Launch Notification" id="shopCtaBtn">Notify Me</button>
     </div>
   </div>
 </div>
@@ -1409,13 +1512,31 @@
       <div class="crm-logo">CRM GO</div>
       <p>A field sales app built in-house by SW for teams that sell in person — door to door, in storefronts, and out in the field.</p>
     </div>
-    <div class="crm-shots">
-      <!-- Replace each placeholder with: <img src="crmgo-shot-1.png" alt="CRM GO login screen"> -->
-      <div class="crm-phone">App screenshot<br>(Login)</div>
-      <div class="crm-phone">App screenshot<br>(Dashboard)</div>
-      <div class="crm-phone">App screenshot<br>(Add Customer)</div>
+    <div class="page-section crm-explain">
+      <h2>What is CRM GO?</h2>
+      <p class="sub">CRM GO is a customer-tracking app made for salespeople who work face to face. Instead of notebooks, spreadsheets, or trying to remember every conversation, reps log each customer right from their phone, while they're still standing there. Everything is saved to the cloud, so managers can see the team's activity and results in one place.</p>
     </div>
-    <div class="page-section">
+    <div class="page-section crm-explain" style="padding-top:0">
+      <h2>Who it's for</h2>
+      <div class="crm-who">
+        <div class="feat"><h4>Door-to-door teams</h4><p>Log each house you visit, who you spoke with, and what happened.</p></div>
+        <div class="feat"><h4>Storefront &amp; event sales</h4><p>Capture walk-up customers at a table, booth, or retail setup in seconds.</p></div>
+        <div class="feat"><h4>Sales managers</h4><p>See what your reps are doing in the field and approve who joins your team.</p></div>
+      </div>
+    </div>
+    <div class="page-section crm-explain" style="padding-top:0">
+      <h2>How it works</h2>
+      <ol class="crm-steps">
+        <li><b>Join a team.</b> A rep signs up under their manager, who approves their access.</li>
+        <li><b>Meet a customer.</b> The rep opens CRM GO and adds the customer's details on the spot. The app records the location automatically.</li>
+        <li><b>It syncs.</b> Entries save on the phone and sync to the cloud, so nothing is lost if the signal drops.</li>
+        <li><b>Track results.</b> The dashboard shows activity and sales history over time, for each rep and for the team.</li>
+      </ol>
+    </div>
+    <div class="page-section crm-explain" style="padding-top:0;padding-bottom:0.4rem">
+      <h2>Features</h2>
+    </div>
+    <div class="page-section" style="padding-top:0">
       <div class="feat-grid">
         <div class="feat"><div class="ic">⌖</div><h4>Log customers on the spot</h4><p>Quick customer entry with GPS location capture.</p></div>
         <div class="feat"><div class="ic">☁</div><h4>Cloud sync</h4><p>Works on the go and keeps your data backed up.</p></div>
@@ -2102,6 +2223,14 @@ document.getElementById('seeServicesBtn').addEventListener('click', () => {
   document.querySelector('#servicesPage .services-grid').scrollIntoView({ behavior: 'smooth' });
 });
 
+/* Keep inner-page headers as tall as the top menu (matters on phones where it wraps) */
+(function syncTopbarHeight() {
+  const tb = document.querySelector('.topbar');
+  const set = () => document.documentElement.style.setProperty('--topbar-h', tb.offsetHeight + 'px');
+  set(); window.addEventListener('resize', set);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(set);
+})();
+
 /* ═══════════════════════════ SHOP PRODUCTS ═══════════════════════════
    Edit this list to manage the store.
    amazon = main "Buy" link. ebay / tiktok are optional — leave "" if not sold there.
@@ -2134,6 +2263,36 @@ function renderShop(filter) {
     grid.appendChild(el);
   });
 }
+/* SHOP_LIVE: set to true once you have real products in PRODUCTS above.
+   false = "Coming Soon" page with the open-ended countdown. */
+const SHOP_LIVE = false;
+(function shopMode() {
+  document.getElementById('shopSoon').hidden = SHOP_LIVE;
+  document.getElementById('shopLive').hidden = !SHOP_LIVE;
+  document.getElementById('shopLiveLinks').hidden = !SHOP_LIVE;
+  if (SHOP_LIVE) {
+    document.getElementById('shopCtaTitle').textContent = 'Questions About an Order?';
+    document.getElementById('shopCtaText').textContent = "Reach out and we'll get back to you within 24 hours.";
+    const b = document.getElementById('shopCtaBtn'); b.textContent = 'Contact Us'; b.dataset.subject = 'Shop / Order Question';
+    return;
+  }
+  // Open-ended countdown: seconds really tick down and loop; the bigger units keep rolling (no set date).
+  const el = k => document.querySelector('.soon-digits[data-roll="' + k + '"]');
+  const pad = n => String(n).padStart(2, '0');
+  const rnd = n => pad(Math.floor(Math.random() * n));
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let secs = 59, tick = 0;
+  function step() {
+    tick++;
+    el('days').textContent = rnd(100);
+    if (tick % 2 === 0) el('hours').textContent = rnd(24);
+    if (tick % 3 === 0) el('mins').textContent = rnd(60);
+  }
+  if (reduce) { ['days','hours','mins'].forEach(k => el(k).textContent = '??'); }
+  else setInterval(step, 90);
+  el('secs').textContent = pad(secs);
+  setInterval(() => { secs = secs <= 0 ? 59 : secs - 1; el('secs').textContent = pad(secs); }, 1000);
+})();
 (function initShop() {
   const cats = ['All', ...new Set(PRODUCTS.map(p => p.category))];
   const f = document.getElementById('shopFilters');
