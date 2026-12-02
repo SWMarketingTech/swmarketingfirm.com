@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; connect-src https://formspree.io https://rbhonizktedhvsblyjgq.supabase.co wss://rbhonizktedhvsblyjgq.supabase.co;">
 <meta name="referrer" content="no-referrer">
-<title>SW — Updated Site</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<title>SW Marketing &amp; Consulting | Network &amp; IT Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Syne:wght@400;700;800&family=Bungee&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <style>
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -609,7 +609,7 @@
   @keyframes aspin { to { transform: rotate(360deg); } }
 
   /* ── SERVICES SECTION (unchanged) ── */
-  #servicesPage {
+  #servicesPage, .sw-page {
     position: fixed;
     inset: 0;
     z-index: 15;
@@ -619,7 +619,7 @@
     transition: opacity 0.7s ease;
     background: #fff;
   }
-  #servicesPage.show { opacity: 1; pointer-events: all; }
+  #servicesPage.show, .sw-page.show { opacity: 1; pointer-events: all; }
   .services-wrap { min-height: 100vh; display: flex; flex-direction: column; }
   .services-nav {
     position: sticky; top: 0; z-index: 100;
@@ -665,7 +665,7 @@
     max-width: 560px; line-height: 1.65; margin-bottom: 3rem;
   }
   .services-hero-graphic {
-    position: relative; width: 100%; height: clamp(260px, 38vh, 460px);
+    position: relative; width: 100%; height: clamp(360px, 64vh, 720px);
     border-radius: 16px; overflow: hidden; background: #060d06; margin-bottom: 3rem;
   }
   #heroCanvas { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -681,7 +681,7 @@
   }
   .service-card:hover { flex: 4; box-shadow: 0 8px 32px rgba(0,0,0,0.18); }
   .service-card-bg {
-    position: absolute; inset: 0; background-size: cover; background-position: center;
+    position: absolute; inset: 0; background-size: cover; background-position: center; background-color: #0b1f0d;
     transition: transform 0.6s ease; z-index: 0;
   }
   .service-card:hover .service-card-bg { transform: scale(1.04); }
@@ -772,11 +772,256 @@
   }
   .social-link:hover { border-color: var(--green); background: var(--green); color: #fff; transform: translateY(-2px); }
   .social-link svg { width: 15px; height: 15px; fill: currentColor; }
+
+  /* ══════════════ NEW (Nov 2026 update) ══════════════ */
+
+  /* ── TOP TAB BAR (visible on every screen) ── */
+  .top-tabs {
+    pointer-events: all;
+    display: flex; align-items: center; gap: 0.15rem;
+    background: rgba(255,255,255,0.88);
+    border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 999px;
+    padding: 0.3rem;
+    margin-right: 0.7rem;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+  }
+  .top-tab {
+    position: relative;
+    background: none; border: none; cursor: pointer;
+    font-family: 'Syne', sans-serif; font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--dark); padding: 0.5rem 0.85rem; border-radius: 999px;
+    transition: background 0.25s, color 0.25s; white-space: nowrap;
+  }
+  .top-tab:hover { background: rgba(34,139,34,0.09); color: var(--green); }
+  .top-tab.active { background: var(--green); color: #fff; }
+  .top-tab-dd { position: relative; }
+  .top-tab-menu {
+    position: absolute; top: calc(100% + 0.5rem); left: 0; min-width: 280px;
+    background: #fff; border: 1px solid rgba(0,0,0,0.07); border-radius: 10px;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.12); padding: 0.5rem;
+    opacity: 0; visibility: hidden; transform: translateY(6px); transition: 0.2s;
+  }
+  .top-tab-dd:hover .top-tab-menu, .top-tab-dd:focus-within .top-tab-menu { opacity: 1; visibility: visible; transform: none; }
+  .top-tab-menu button {
+    display: block; width: 100%; text-align: left; background: none; border: none; cursor: pointer;
+    padding: 0.6rem 0.8rem; border-radius: 6px;
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.8rem; color: var(--dark);
+  }
+  .top-tab-menu button small { display: block; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 0.85rem; color: var(--gray); }
+  .top-tab-menu button:hover { background: rgba(34,139,34,0.07); color: var(--green); }
+  /* Menu bar stays visible on every screen size; it just gets more compact. */
+  @media (max-width: 1180px) {
+    .top-tab { font-size: 0.64rem; letter-spacing: 0.1em; padding: 0.5rem 0.65rem; }
+    .topbar { padding: 1rem 1.2rem; }
+  }
+  @media (max-width: 860px) {
+    .topbar { flex-wrap: wrap-reverse; justify-content: flex-end; row-gap: 0.6rem; }
+    .topbar .menu-actions { flex-wrap: wrap-reverse; justify-content: flex-end; row-gap: 0.6rem; width: 100%; }
+    .top-tabs { margin-right: 0; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+    .top-tabs::-webkit-scrollbar { display: none; }
+    .top-tab { font-size: 0.6rem; padding: 0.45rem 0.6rem; }
+    .services-back { margin-top: 2.9rem; }
+  }
+
+  /* ── HERO VIDEO (inside the services hero graphic) ── */
+  .services-hero-graphic video {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    opacity: 0; transition: opacity 1.2s ease; z-index: 1;
+  }
+  .services-hero-graphic video.ready { opacity: 1; }
+  .hero-graphic-caption {
+    position: absolute; left: clamp(1.2rem, 4vw, 3rem); bottom: clamp(1.2rem, 4vw, 2.6rem); z-index: 2;
+    color: #fff; max-width: 560px;
+  }
+  .hero-graphic-caption b { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(1.3rem, 3vw, 2.2rem); letter-spacing: -0.02em; line-height: 1.1; display: block; }
+  .hero-graphic-caption span { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: rgba(255,255,255,0.78); }
+  .services-hero-graphic::after {
+    content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(to top, rgba(0,10,0,0.7) 0%, rgba(0,10,0,0) 55%);
+  }
+
+  /* ── SMALL STRIPS UNDER THE SERVICE CARDS ── */
+  .services-extra { padding: 0 clamp(1.5rem, 4vw, 4rem) 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .extra-card {
+    border: 1px solid rgba(0,0,0,0.08); border-radius: 10px; padding: 1.4rem 1.6rem;
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem; background: #fbfcfb;
+  }
+  .extra-card h4 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1rem; }
+  .extra-card p { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--gray); }
+  .soon-tag {
+    font-size: 0.58rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+    padding: 0.3rem 0.65rem; border-radius: 2px; background: #eef2ee; color: var(--gray); white-space: nowrap;
+  }
+  .outline-btn {
+    display: inline-block; padding: 0.7rem 1.4rem; border: 1.5px solid var(--green); color: var(--green);
+    background: transparent; border-radius: 2px; font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; white-space: nowrap;
+    transition: all 0.3s; text-decoration: none;
+  }
+  .outline-btn:hover { background: var(--green); color: #fff; }
+
+  /* ── MARKETING SIDE (Shop + Internet) ── */
+  .mkt-strip { background: #f5f7f4; padding: 4rem clamp(1.5rem, 4vw, 4rem); }
+  .mkt-strip .services-hero-label { margin-bottom: 0.6rem; }
+  .mkt-strip h2 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(1.6rem, 3.5vw, 2.4rem); letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+  .mkt-strip > p { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: var(--gray); max-width: 620px; margin-bottom: 2rem; }
+  .mkt-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 1rem; }
+  .mkt-card {
+    position: relative; border-radius: 12px; padding: 2rem; overflow: hidden; cursor: pointer;
+    background: #fff; border: 1px solid rgba(0,0,0,0.07); transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .mkt-card:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(0,0,0,0.1); }
+  .mkt-card.big { background: linear-gradient(135deg, hsl(130,60%,26%), hsl(130,55%,36%)); color: #fff; border: none; }
+  .mkt-card h3 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.5rem; margin: 0.6rem 0 0.4rem; }
+  .mkt-card p { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: var(--gray); max-width: 440px; }
+  .mkt-card.big p { color: rgba(255,255,255,0.82); }
+  .mkt-card .plat { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 1.2rem; }
+  .mkt-card .plat span { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; padding: 0.3rem 0.6rem; border: 1px solid rgba(255,255,255,0.4); border-radius: 2px; }
+  .mkt-card .go { margin-top: 1.4rem; font-weight: 700; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--green); }
+  .mkt-card.big .go { color: #fff; }
+
+  /* ── SHARED INNER-PAGE LAYOUT ── */
+  .page-section { padding: 3.5rem clamp(1.5rem, 6vw, 6rem); }
+  .page-section h2 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(1.5rem, 3vw, 2.2rem); letter-spacing: -0.02em; margin-bottom: 0.6rem; }
+  .page-section .sub { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: var(--gray); max-width: 640px; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+  .info-box { background: #f5f7f4; border: 1px solid rgba(0,0,0,0.06); border-radius: 12px; padding: 2rem; }
+  .info-box h3 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.15rem; margin-bottom: 0.8rem; }
+  .info-box ol, .info-box ul { padding-left: 1.2rem; font-family: 'Cormorant Garamond', serif; font-size: 1.08rem; color: #444; display: grid; gap: 0.5rem; margin-bottom: 1.4rem; }
+  .info-box b { font-family: 'Syne', sans-serif; font-size: 0.85rem; color: var(--dark); }
+  .fine { font-family: 'Cormorant Garamond', serif; font-size: 0.98rem; color: var(--gray); margin-top: 1.2rem; padding-top: 1.2rem; border-top: 1px solid rgba(0,0,0,0.07); }
+  .fine a, .fine button { color: var(--green); font-weight: 700; background: none; border: none; cursor: pointer; font: inherit; text-decoration: underline; }
+  .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2rem; }
+  .plain-card { border: 1px solid rgba(0,0,0,0.08); border-radius: 10px; padding: 1.6rem; background: #fff; }
+  .plain-card h4 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.05rem; margin-bottom: 0.4rem; }
+  .plain-card p { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: var(--gray); }
+
+  /* ── SHOP ── */
+  .shop-platforms { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1.4rem; }
+  .shop-filters { display: flex; gap: 0.4rem; flex-wrap: wrap; margin: 0 0 1.4rem; }
+  .shop-filters button {
+    background: transparent; border: 1px solid rgba(0,0,0,0.12); border-radius: 999px; padding: 0.45rem 1rem;
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; color: var(--dark);
+  }
+  .shop-filters button.active { background: var(--dark); color: #fff; border-color: var(--dark); }
+  .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1rem; }
+  .product { border: 1px solid rgba(0,0,0,0.08); border-radius: 10px; overflow: hidden; background: #fff; display: flex; flex-direction: column; transition: box-shadow 0.3s; }
+  .product:hover { box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+  .product .img { aspect-ratio: 4/3; background: #eef2ee; display: grid; place-items: center; position: relative; font-family: 'Cormorant Garamond', serif; color: #999; }
+  .product .img img { width: 100%; height: 100%; object-fit: cover; }
+  .product .sold { position: absolute; top: 0.7rem; left: 0.7rem; background: #e53935; color: #fff; font-size: 0.58rem; font-weight: 800; letter-spacing: 0.15em; padding: 0.3rem 0.6rem; border-radius: 2px; }
+  .product .body { padding: 1rem; display: flex; flex-direction: column; gap: 0.35rem; flex: 1; }
+  .product .cat { font-size: 0.58rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--green); }
+  .product h4 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem; }
+  .product .price { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.2rem; }
+  .product .buy { display: grid; gap: 0.35rem; margin-top: auto; padding-top: 0.6rem; }
+  .product .buy a, .product .buy span { text-align: center; padding: 0.55rem; border-radius: 3px; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; }
+  .product .buy .primary { background: var(--green); color: #fff; }
+  .product .buy .primary:hover { background: hsl(130,55%,34%); }
+  .product .buy .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem; }
+  .product .buy .alt { border: 1px solid rgba(0,0,0,0.14); color: var(--dark); }
+  .product .buy .alt:hover { border-color: var(--green); color: var(--green); }
+  .product .buy .na { border: 1px dashed rgba(0,0,0,0.12); color: #bbb; cursor: not-allowed; }
+  .product.is-sold .buy a { pointer-events: none; opacity: 0.35; }
+
+  /* ── CRM GO ABOUT PAGE (CRM GO app colors: teal + yellow) ── */
+  #crmgoPage {
+    --teal: #0B6E8C; --teal-deep: #074E66; --teal-light: #138FB1;
+    --yellow: #FFD60A; --yellow-deep: #C9A300; --yellow-shadow: #6B5800;
+    background: radial-gradient(ellipse at center top, var(--teal-light) 0%, var(--teal) 45%, var(--teal-deep) 100%);
+    color: #fff;
+  }
+  #crmgoPage .page-section .sub, #crmgoPage .feat p { color: rgba(255,255,255,0.78); }
+  #crmgoPage .services-back { color: rgba(255,255,255,0.85); border-color: rgba(255,255,255,0.4); }
+  .crm-hero { text-align: center; padding: 4.5rem 1.5rem 2rem; }
+  .crm-logo {
+    font-family: 'Bungee', 'Syne', sans-serif; font-weight: 800; color: var(--yellow);
+    font-size: clamp(3.4rem, 10vw, 7rem); letter-spacing: 4px; line-height: 1;
+    text-shadow: 1px 1px 0 var(--yellow-deep), 2px 2px 0 var(--yellow-deep), 3px 3px 0 var(--yellow-deep),
+      4px 4px 0 var(--yellow-deep), 5px 5px 0 var(--yellow-shadow), 6px 6px 0 var(--yellow-shadow), 8px 8px 18px rgba(0,0,0,0.4);
+  }
+  .crm-hero p { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: rgba(255,255,255,0.85); max-width: 620px; margin: 1.2rem auto 0; }
+  .crm-shots { display: grid; grid-template-columns: repeat(3, minmax(0, 220px)); justify-content: center; gap: 1.2rem; padding: 2rem 1.5rem 3rem; align-items: end; }
+  .crm-phone {
+    aspect-ratio: 9/19; border-radius: 26px; border: 6px solid #0E0E10; background: #11212A; overflow: hidden;
+    display: grid; place-items: center; text-align: center; color: rgba(255,255,255,0.5); font-size: 0.8rem; padding: 0.6rem;
+    box-shadow: 0 24px 50px rgba(0,0,0,0.35);
+  }
+  .crm-phone img { width: 100%; height: 100%; object-fit: cover; }
+  .crm-phone:nth-child(2) { transform: translateY(-28px); }
+  .feat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .feat { background: rgba(17,33,42,0.55); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 1.4rem; }
+  .feat .ic { width: 38px; height: 38px; border-radius: 9px; background: rgba(255,214,10,0.14); color: var(--yellow); display: grid; place-items: center; font-size: 1.1rem; margin-bottom: 0.8rem; }
+  .feat h4 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1rem; margin-bottom: 0.3rem; }
+  .feat p { font-family: 'Cormorant Garamond', serif; font-size: 1.02rem; }
+  .crm-access { text-align: center; padding: 2rem 1.5rem 4.5rem; }
+  .crm-btn {
+    display: inline-block; padding: 1rem 2.6rem; background: var(--yellow); color: #111; text-decoration: none;
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 0.8rem; letter-spacing: 0.22em; text-transform: uppercase;
+    border-radius: 4px; box-shadow: 0 6px 0 var(--yellow-deep), 0 10px 24px rgba(0,0,0,0.3); transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .crm-btn:hover { transform: translateY(2px); box-shadow: 0 4px 0 var(--yellow-deep), 0 8px 18px rgba(0,0,0,0.3); }
+  .crm-access p { font-family: 'Cormorant Garamond', serif; color: rgba(255,255,255,0.75); margin-top: 1.3rem; font-size: 1.02rem; }
+
+  @media (max-width: 900px) {
+    .services-extra, .mkt-grid, .two-col, .cards-3 { grid-template-columns: 1fr; }
+    .feat-grid { grid-template-columns: 1fr 1fr; }
+    .crm-shots { grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+    .extra-card { flex-wrap: wrap; }
+  }
+
+  /* ── LANDING VIDEO BACKGROUND (dark tint, logo unchanged) ── */
+  .landing-video, .landing-tint { position: fixed; inset: 0; z-index: 1; opacity: 0; transition: opacity 1.4s ease; pointer-events: none; }
+  .landing-video { width: 100%; height: 100%; object-fit: cover; }
+  .landing-tint { z-index: 2; background: radial-gradient(ellipse at center, rgba(4,14,8,0.55) 0%, rgba(4,12,10,0.82) 100%); }
+  body.has-video .landing-video, body.has-video .landing-tint { opacity: 1; }
+  body.flow-mode .landing-tint { background: radial-gradient(ellipse at center, rgba(2,8,18,0) 40%, rgba(2,8,18,0.35) 100%); }
+  body.flow-mode #landingVideo, body:not(.flow-mode) #landingFlow { display: none; }
+  .services-hero.services-hero-full, .services-hero-full .services-hero-graphic { background: #020814; }
+  body.has-video .brand-sub { color: rgba(255,255,255,0.82); }
+  body.has-video #landing .btn-inner { border-color: rgba(255,255,255,0.55); }
+  body.has-video #landing .btn-word { color: #fff; }
+  body.has-video #landing .social-link { border-color: rgba(255,255,255,0.35); color: rgba(255,255,255,0.75); }
+  body.has-video #landing .social-link:hover { color: #fff; }
+
+  /* ── SERVICES HERO: full-width video with text over it ── */
+  .services-hero.services-hero-full { padding: 0; background: #060d06; }
+  .services-hero-full .services-hero-graphic { height: min(88vh, 820px); min-height: 520px; border-radius: 0; margin: 0; }
+  .services-hero-full .services-hero-graphic::after {
+    background: linear-gradient(90deg, rgba(2,8,18,0.78) 0%, rgba(2,8,18,0.35) 50%, rgba(2,8,18,0) 100%);
+  }
+  .hero-overlay-text {
+    position: absolute; z-index: 2; left: clamp(1.5rem, 6vw, 6rem); right: 1.5rem; top: 50%; transform: translateY(-42%);
+    max-width: 820px; color: #fff;
+  }
+  .hero-overlay-text .services-hero-label { color: #fff; letter-spacing: 0.28em; }
+  .hero-overlay-text h1 { color: #fff; font-size: clamp(2.4rem, 6vw, 4.8rem); max-width: 820px; }
+  .hero-overlay-text h1 em { color: hsl(130,60%,55%); }
+  .hero-overlay-text p { color: rgba(255,255,255,0.82); margin-bottom: 2rem; }
+  .hero-overlay-btns { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+  .hero-solid-btn, .hero-ghost-btn {
+    padding: 0.95rem 2rem; border-radius: 2px; cursor: pointer; font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 0.74rem; letter-spacing: 0.22em; text-transform: uppercase; transition: all 0.3s;
+  }
+  #servicesPage .services-back { color: rgba(255,255,255,0.85); border-color: rgba(255,255,255,0.4); background: rgba(0,0,0,0.25); }
+  .hero-solid-btn { background: var(--green); color: #fff; border: 1.5px solid var(--green); }
+  .hero-solid-btn:hover { background: hsl(130,55%,36%); }
+  .hero-ghost-btn { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.55); }
+  .hero-ghost-btn:hover { background: #fff; color: var(--dark); }
+  @media (max-width: 480px) { #landing .btn-inner { width: 160px; } }
 </style>
 </head>
 <body>
 
 <canvas id="bg"></canvas>
+
+<!-- Landing background video (hero.mp4). The page looks exactly as before until the video loads. -->
+<canvas id="landingFlow" class="landing-video"></canvas>
+<video id="landingVideo" class="landing-video" autoplay muted loop playsinline preload="none"></video>
+<div class="landing-tint"></div>
 
 <!-- SIDE MENU -->
 <div class="side-menu-overlay" id="sideMenuOverlay"></div>
@@ -785,7 +1030,23 @@
   <div class="side-menu-links">
     <button class="side-menu-link" data-action="services">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-      Services
+      IT &amp; Network Services
+    </button>
+    <button class="side-menu-link" data-action="shop">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      Shop
+    </button>
+    <button class="side-menu-link" data-action="internet">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+      Internet &amp; Wi-Fi Deals
+    </button>
+    <button class="side-menu-link" data-action="crmgo">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+      About CRM GO
+    </button>
+    <button class="side-menu-link" data-action="consulting">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Consulting
     </button>
     <button class="side-menu-link" data-action="contact">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg>
@@ -797,19 +1058,36 @@
     </a>
     <a class="side-menu-link" href="crmgo.html" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-      CRM GO <span class="ext">↗ App</span>
+      CRM GO App <span class="ext">↗ Login</span>
     </a>
     <button class="side-menu-link" data-action="login" id="sideMenuLogin">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
       <span id="sideMenuLoginLabel">Log In</span>
     </button>
   </div>
-  <div class="side-menu-foot">SW Marketing Firm</div>
+  <div class="side-menu-foot">SW Marketing &amp; Consulting</div>
 </nav>
 
 <!-- TOP MENU BAR -->
 <div class="topbar">
   <div class="menu-actions">
+    <nav class="top-tabs" aria-label="Site sections">
+      <div class="top-tab-dd">
+        <button class="top-tab" data-page="services">IT &amp; Network ▾</button>
+        <div class="top-tab-menu">
+          <button data-page="services" data-card="0">Network Engineering<small>Modems, routers, APs, switches, IPs</small></button>
+          <button data-page="services" data-card="1">Troubleshooting &amp; Maintenance<small>We find it, fix it, and maintain it</small></button>
+          <button data-page="services" data-card="2">Organizational Business Systems<small>Modify, restructure, secure</small></button>
+          <button data-page="services" data-card="3">IT Consulting &amp; Security<small>Planning and protection</small></button>
+          <button data-page="services" data-card="4">Software &amp; Servers<small>Servers and applications</small></button>
+        </div>
+      </div>
+      <button class="top-tab" data-page="shop">Shop</button>
+      <button class="top-tab" data-page="internet">Internet Deals</button>
+      <button class="top-tab" data-page="crmgo">CRM GO</button>
+      <button class="top-tab" data-page="consulting">Consulting</button>
+      <button class="top-tab" data-page="contact">Contact</button>
+    </nav>
     <button class="menu-login-btn" id="menuLoginBtn">
       <svg viewBox="0 0 24 24"><path d="M11 7L9.6 8.4l2.6 2.6H2v2h10.2l-2.6 2.6L11 17l5-5-5-5zm9 12h-8v2h8c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-8v2h8v14z"/></svg>
       Login
@@ -826,7 +1104,7 @@
 <div id="landing">
   <div class="brand">
     <span class="brand-logo-text">SW</span>
-    <div class="brand-sub">Updated Site</div>
+    <div class="brand-sub">Communicating Effectively</div>
   </div>
 
   <div class="btn-group">
@@ -919,39 +1197,35 @@
       <button class="services-back" id="servicesBack">← Back</button>
     </nav>
 
-    <div class="services-hero">
-      <span class="services-hero-label">What We Offer</span>
-      <h1>Solutions Built for <em>Your</em> Business</h1>
-      <p>We deliver tailored strategies and hands-on execution across four core disciplines — built to move your business forward.</p>
-      <div class="services-hero-graphic"><canvas id="heroCanvas"></canvas></div>
+    <div class="services-hero services-hero-full">
+      <div class="services-hero-graphic">
+        <!-- Animated fallback; hero.mp4 next to this page fades in automatically. -->
+        <canvas id="heroCanvas"></canvas>
+        <video id="heroVideo" autoplay muted loop playsinline preload="none"></video>
+        <div class="hero-overlay-text">
+          <span class="services-hero-label">IT &amp; Network Solutions · Phoenix, AZ &amp; Nationwide</span>
+          <h1>We Build, Fix &amp; <em>Maintain</em> Business Networks</h1>
+          <p>We troubleshoot, we reorganize, we build network systems — and we maintain them. From the modem to the last access point, we keep your business connected.</p>
+          <div class="hero-overlay-btns">
+            <button class="hero-solid-btn" data-page="contact">Request Service</button>
+            <button class="hero-ghost-btn" id="seeServicesBtn">See What We Do ↓</button>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="services-grid">
       <div class="service-card">
-        <div class="service-card-bg" style="background-image: url('https://images.unsplash.com/photo-1547658719-da2b51169166?w=800&q=80');"></div>
+        <div class="service-card-bg" style="background-image: url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&q=80');"></div>
         <div class="service-card-content">
           <div class="service-row">
             <span class="service-num">01</span>
-            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-            <h3>Web Site Development</h3>
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+            <h3>Network Engineering &amp; Telecom</h3>
           </div>
           <div class="service-expand">
-            <p>We design and build fast, modern websites that look exceptional on every device. From landing pages to full platforms — engineered for performance and conversion.</p>
-            <div class="service-tags"><span class="service-tag">UI / UX Design</span><span class="service-tag">Custom Dev</span><span class="service-tag">E-Commerce</span><span class="service-tag">SEO</span></div>
-          </div>
-        </div>
-      </div>
-      <div class="service-card">
-        <div class="service-card-bg" style="background-image: url('https://images.unsplash.com/photo-1533750349088-cd871a92f312?w=800&q=80');"></div>
-        <div class="service-card-content">
-          <div class="service-row">
-            <span class="service-num">02</span>
-            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-            <h3>Marketing & Sales Solutions</h3>
-          </div>
-          <div class="service-expand">
-            <p>Data-driven campaigns that generate leads and close deals. We align your brand story with proven sales funnels to grow revenue — consistently and measurably.</p>
-            <div class="service-tags"><span class="service-tag">Digital Ads</span><span class="service-tag">Email Marketing</span><span class="service-tag">CRM Strategy</span><span class="service-tag">Analytics</span></div>
+            <p>We program IP addresses, and we install, reboot, and program modems, routers, access points, and switches — so your internet and Wi-Fi run the way they should.</p>
+            <div class="service-tags"><span class="service-tag">Modems &amp; Routers</span><span class="service-tag">Access Points</span><span class="service-tag">Switches</span><span class="service-tag">IP Programming</span><span class="service-tag">Wi-Fi / Internet</span></div>
           </div>
         </div>
       </div>
@@ -959,27 +1233,13 @@
         <div class="service-card-bg" style="background-image: url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&q=80');"></div>
         <div class="service-card-content">
           <div class="service-row">
-            <span class="service-num">03</span>
-            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            <h3>IT & Security Solutions</h3>
+            <span class="service-num">02</span>
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            <h3>Troubleshooting &amp; Maintenance</h3>
           </div>
           <div class="service-expand">
-            <p>Protect your business and optimize your infrastructure. We assess, implement, and monitor IT systems so you can operate with confidence in a complex digital landscape.</p>
-            <div class="service-tags"><span class="service-tag">Cybersecurity</span><span class="service-tag">Cloud Setup</span><span class="service-tag">IT Support</span><span class="service-tag">Compliance</span></div>
-          </div>
-        </div>
-      </div>
-      <div class="service-card">
-        <div class="service-card-bg" style="background-image: url('https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&q=80');"></div>
-        <div class="service-card-content">
-          <div class="service-row">
-            <span class="service-num">04</span>
-            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
-            <h3>Graphic & Website Design</h3>
-          </div>
-          <div class="service-expand">
-            <p>Brand identity, visual systems, and creative assets that make your business unforgettable. We craft everything from logos to full design languages that resonate.</p>
-            <div class="service-tags"><span class="service-tag">Brand Identity</span><span class="service-tag">Logo Design</span><span class="service-tag">Print & Digital</span><span class="service-tag">Motion</span></div>
+            <p>This is what we do. Something's down? We find the problem and fix it — then we reorganize and maintain your network so it stays up.</p>
+            <div class="service-tags"><span class="service-tag">Offline Devices</span><span class="service-tag">Cabling &amp; Ports</span><span class="service-tag">Rack Cleanup</span><span class="service-tag">Ongoing Maintenance</span></div>
           </div>
         </div>
       </div>
@@ -987,14 +1247,74 @@
         <div class="service-card-bg" style="background-image: url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=800&q=80');"></div>
         <div class="service-card-content">
           <div class="service-row">
-            <span class="service-num">05</span>
-            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            <h3>Traditional Consulting, Teaching & Advising</h3>
+            <span class="service-num">03</span>
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <h3>Organizational Business Systems</h3>
           </div>
           <div class="service-expand">
-            <p>Expert guidance rooted in decades of real-world experience. We advise leadership teams, train staff, and deliver strategic counsel that drives lasting organizational change.</p>
-            <div class="service-tags"><span class="service-tag">Executive Advising</span><span class="service-tag">Pro Bono Consulting</span><span class="service-tag">Staff Training</span><span class="service-tag">Strategy Consulting</span><span class="service-tag">Workshops</span></div>
+            <p>Your business runs on systems. We modify them, restructure them, and secure them so they work the way your team works.</p>
+            <div class="service-tags"><span class="service-tag">Restructuring</span><span class="service-tag">Modifications</span><span class="service-tag">Securing Systems</span><span class="service-tag">Workstations</span></div>
           </div>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-card-bg" style="background-image: url('https://images.unsplash.com/photo-1533750349088-cd871a92f312?w=800&q=80');"></div>
+        <div class="service-card-content">
+          <div class="service-row">
+            <span class="service-num">04</span>
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <h3>IT Business Consulting &amp; Security</h3>
+          </div>
+          <div class="service-expand">
+            <p>Opening, moving, or upgrading? We plan your network, recommend the right equipment, and help protect it.</p>
+            <div class="service-tags"><span class="service-tag">Network Planning</span><span class="service-tag">IT Security</span><span class="service-tag">Site Surveys</span><span class="service-tag">Equipment Advice</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-card-bg" style="background-image: url('https://images.unsplash.com/photo-1547658719-da2b51169166?w=800&q=80');"></div>
+        <div class="service-card-content">
+          <div class="service-row">
+            <span class="service-num">05</span>
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <h3>Software Development &amp; Servers</h3>
+          </div>
+          <div class="service-expand">
+            <p>When your business needs more than hardware, we write and set up servers and build applications.</p>
+            <div class="service-tags"><span class="service-tag">Writing Servers</span><span class="service-tag">App Development</span><span class="service-tag">Software Security</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="services-extra">
+      <div class="extra-card">
+        <div><h4>Website Development</h4><p>Simple, affordable business websites.</p></div>
+        <span class="soon-tag">Coming Soon</span>
+      </div>
+      <div class="extra-card">
+        <div><h4>Small business needing a network?</h4><p>That's exactly who we like working with.</p></div>
+        <button class="outline-btn" data-page="contact">Contact Us</button>
+      </div>
+    </div>
+
+    <div class="mkt-strip">
+      <span class="services-hero-label">Marketing &amp; Sales</span>
+      <h2>Shop with us &amp; save on internet</h2>
+      <p>The marketing side of SW: our online store, and discounted internet and Wi-Fi through our provider partners.</p>
+      <div class="mkt-grid">
+        <div class="mkt-card big" data-page="shop">
+          <span class="services-hero-label" style="color:#bff0c4;margin:0">SW Shop</span>
+          <h3>Shop our store</h3>
+          <p>Tech gear and more — available on the marketplaces you already use.</p>
+          <div class="plat"><span>Amazon</span><span>eBay</span><span>TikTok Shop</span></div>
+          <div class="go">Browse products →</div>
+        </div>
+        <div class="mkt-card" data-page="internet">
+          <span class="services-hero-label" style="margin:0">Internet &amp; Wi-Fi</span>
+          <h3>Better internet, for less</h3>
+          <p>We connect homes and businesses with discounted internet service — and can set it up.</p>
+          <div class="go">Learn more →</div>
         </div>
       </div>
     </div>
@@ -1003,6 +1323,143 @@
       <h2>Ready to Get Started?</h2>
       <p>Tell us about your project and we'll be in touch within 24 hours.</p>
       <button class="services-cta-btn" id="servicesCta">Contact Us</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ SHOP PAGE ═══════════ -->
+<div class="sw-page" id="shopPage">
+  <div class="services-wrap">
+    <nav class="services-nav">
+      <div class="services-nav-left">
+        <span class="services-nav-logo">SW</span>
+        <button class="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+      </div>
+      <button class="services-back page-back">← Back</button>
+    </nav>
+    <div class="services-hero" style="padding-bottom:2.5rem">
+      <span class="services-hero-label">SW Shop</span>
+      <h1>Shop <em>Our</em> Store</h1>
+      <p style="margin-bottom:0">Tech gear and more. Every item is sold through trusted marketplaces — choose the one you like to shop on.</p>
+      <div class="shop-platforms">
+        <!-- Replace # with your store links -->
+        <a class="outline-btn" href="#" target="_blank" rel="noopener">Amazon Store ↗</a>
+        <a class="outline-btn" href="#" target="_blank" rel="noopener">eBay Store ↗</a>
+        <a class="outline-btn" href="#" target="_blank" rel="noopener">TikTok Shop ↗</a>
+      </div>
+    </div>
+    <div class="page-section">
+      <div class="shop-filters" id="shopFilters"></div>
+      <div class="shop-grid" id="shopGrid"></div>
+      <p class="fine">Some items may not be available on every platform. When an item sells out on one platform, it's sold out everywhere.</p>
+    </div>
+    <div class="services-cta">
+      <h2>Questions About an Order?</h2>
+      <p>Reach out and we'll get back to you within 24 hours.</p>
+      <button class="services-cta-btn" data-page="contact">Contact Us</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ INTERNET & WI-FI (ISP SALES) PAGE ═══════════ -->
+<div class="sw-page" id="internetPage">
+  <div class="services-wrap">
+    <nav class="services-nav">
+      <div class="services-nav-left">
+        <span class="services-nav-logo">SW</span>
+        <button class="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+      </div>
+      <button class="services-back page-back">← Back</button>
+    </nav>
+    <div class="services-hero" style="padding-bottom:2.5rem">
+      <span class="services-hero-label">Internet &amp; Wi-Fi Deals</span>
+      <h1>Better Internet for Your <em>Home or Business</em></h1>
+      <p style="margin-bottom:0">We partner with internet providers to connect you with discounted internet and Wi-Fi service. And since networks are what we do, we can help get it set up right.</p>
+    </div>
+    <div class="page-section two-col">
+      <div class="info-box">
+        <h3>How it works</h3>
+        <ol>
+          <li><b>Tell us your address</b> and whether it's for a home or a business.</li>
+          <li><b>We check providers</b> and current offers available in your area.</li>
+          <li><b>You choose a plan</b> — and we can help with the install and Wi-Fi setup.</li>
+        </ol>
+        <button class="outline-btn" data-page="contact" data-subject="Internet / Wi-Fi Service">Check Offers at My Address</button>
+      </div>
+      <div class="info-box">
+        <h3>Sell internet services with SW</h3>
+        <p class="sub" style="font-size:1.05rem">We're not actively recruiting right now, but our application stays open. If you have sales experience and want to sell internet and Wi-Fi services, we'd like to hear from you.</p>
+        <p class="fine"><a href="apply.html">Apply here →</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ CRM GO ABOUT PAGE (CRM GO colors) ═══════════ -->
+<div class="sw-page" id="crmgoPage">
+  <div class="services-wrap">
+    <nav class="services-nav">
+      <div class="services-nav-left">
+        <span class="services-nav-logo">SW</span>
+        <button class="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+      </div>
+      <button class="services-back page-back">← Back</button>
+    </nav>
+    <div class="crm-hero">
+      <div class="crm-logo">CRM GO</div>
+      <p>A field sales app built in-house by SW for teams that sell in person — door to door, in storefronts, and out in the field.</p>
+    </div>
+    <div class="crm-shots">
+      <!-- Replace each placeholder with: <img src="crmgo-shot-1.png" alt="CRM GO login screen"> -->
+      <div class="crm-phone">App screenshot<br>(Login)</div>
+      <div class="crm-phone">App screenshot<br>(Dashboard)</div>
+      <div class="crm-phone">App screenshot<br>(Add Customer)</div>
+    </div>
+    <div class="page-section">
+      <div class="feat-grid">
+        <div class="feat"><div class="ic">⌖</div><h4>Log customers on the spot</h4><p>Quick customer entry with GPS location capture.</p></div>
+        <div class="feat"><div class="ic">☁</div><h4>Cloud sync</h4><p>Works on the go and keeps your data backed up.</p></div>
+        <div class="feat"><div class="ic">▤</div><h4>Sales dashboard</h4><p>Track activity, history, and results over time.</p></div>
+        <div class="feat"><div class="ic">✓</div><h4>Supervisor approval</h4><p>Reps sign up under an admin who approves their access.</p></div>
+      </div>
+    </div>
+    <div class="crm-access">
+      <a class="crm-btn" href="crmgo.html" target="_blank" rel="noopener">Open CRM GO</a>
+      <p>🔒 Access is limited to approved users — you'll need to log in.<br>Want access for your team? <button class="fine" style="border:0;padding:0;margin:0;color:#FFD60A;background:none;text-decoration:underline;cursor:pointer;font:inherit" data-page="contact" data-subject="CRM GO Access">Contact us</button>.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ TRADITIONAL CONSULTING PAGE ═══════════ -->
+<div class="sw-page" id="consultingPage">
+  <div class="services-wrap">
+    <nav class="services-nav">
+      <div class="services-nav-left">
+        <span class="services-nav-logo">SW</span>
+        <button class="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+      </div>
+      <button class="services-back page-back">← Back</button>
+    </nav>
+    <div class="services-hero" style="padding-bottom:2.5rem">
+      <span class="services-hero-label">Traditional Consulting &amp; Communications</span>
+      <h1>Strategy, Advising &amp; <em>Education</em></h1>
+      <p style="margin-bottom:0">Beyond the network, we bring a background in marketing, business development, and communication to help organizations plan and grow.</p>
+    </div>
+    <div class="page-section">
+      <div class="cards-3" style="margin-top:0">
+        <div class="plain-card"><h4>Consultations</h4><p>One-on-one advising on business, marketing, and communication challenges.</p></div>
+        <div class="plain-card"><h4>Organizational Strategy</h4><p>Setting revenue, customer, and performance goals — and building the plan to reach them.</p></div>
+        <div class="plain-card"><h4>Educational Courses <span class="soon-tag" style="margin-left:0.3rem">Coming Soon</span></h4><p>Training and workshops for teams.</p></div>
+      </div>
+      <div class="extra-card" style="margin-top:1rem">
+        <div><h4>Tech tips &amp; newsletter</h4><p>Informative videos on YouTube and TikTok. Newsletter coming soon.</p></div>
+        <a class="outline-btn" href="https://www.youtube.com/@swmarketingfirm" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+      </div>
+    </div>
+    <div class="services-cta">
+      <h2>Let's Talk Strategy</h2>
+      <p>Tell us what you're working on and we'll be in touch within 24 hours.</p>
+      <button class="services-cta-btn" data-page="contact" data-subject="Consulting">Contact Us</button>
     </div>
   </div>
 </div>
@@ -1158,6 +1615,7 @@ const authPage = document.getElementById('authPage');
 // overlapping the services Back button or the contact form).
 function syncOverlayState() {
   const anyOpen = servicesPage.classList.contains('show')
+    || !!document.querySelector('.sw-page.show')
     || contactPage.classList.contains('show')
     || authPage.classList.contains('show');
   document.body.classList.toggle('overlay-open', anyOpen);
@@ -1170,13 +1628,55 @@ const hamburger = document.getElementById('hamburger');
 function openSideMenu() { document.body.classList.add('menu-open'); }
 function closeSideMenu() { document.body.classList.remove('menu-open'); }
 function toggleSideMenu() { document.body.classList.toggle('menu-open'); }
-if (hamburger) hamburger.addEventListener('click', toggleSideMenu);
+document.querySelectorAll('.hamburger').forEach(h => h.addEventListener('click', toggleSideMenu));
 sideMenuOverlay.addEventListener('click', closeSideMenu);
 
-function openServices() {
-  servicesPage.classList.add('show'); landing.classList.add('hide'); servicesPage.scrollTop = 0;
-  syncOverlayState();
+function openServices() { openPage('services'); }
+
+/* ── Pages: services + new inner pages (shop, internet, crmgo, consulting) ── */
+const PAGES = {
+  services: servicesPage,
+  shop: document.getElementById('shopPage'),
+  internet: document.getElementById('internetPage'),
+  crmgo: document.getElementById('crmgoPage'),
+  consulting: document.getElementById('consultingPage')
+};
+function hideAllPages() { Object.values(PAGES).forEach(pg => pg.classList.remove('show')); }
+function setActiveTab(name) {
+  document.querySelectorAll('.top-tab').forEach(t => t.classList.toggle('active', t.dataset.page === name));
 }
+let heroStarted = false;
+function openPage(name) {
+  if (name === 'contact') { hideAllPages(); setActiveTab('contact'); openContact(); return; }
+  const pg = PAGES[name]; if (!pg) return;
+  if (contactPage.classList.contains('show')) contactPage.classList.remove('show');
+  if (authPage.classList.contains('show')) authPage.classList.remove('show');
+  hideAllPages();
+  pg.classList.add('show'); pg.scrollTop = 0; landing.classList.add('hide');
+  setActiveTab(name);
+  syncOverlayState();
+  if (name === 'services' && !heroStarted) { heroStarted = true; setTimeout(initHeroCanvas, 60); }
+}
+function closePages() {
+  hideAllPages(); setActiveTab(null); syncOverlayState();
+  setTimeout(() => landing.classList.remove('hide'), 200);
+}
+document.querySelectorAll('.page-back').forEach(b => b.addEventListener('click', closePages));
+
+// Any element with data-page opens that page (top tabs, cards, buttons)
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-page]');
+  if (!el) return;
+  e.preventDefault();
+  openPage(el.dataset.page);
+  if (el.dataset.subject) { const subj = document.getElementById('subject'); if (subj) subj.value = el.dataset.subject; }
+  if (el.dataset.card !== undefined) {
+    const cards = document.querySelectorAll('#servicesPage .service-card');
+    cards.forEach(c => c.classList.remove('active'));
+    const c = cards[+el.dataset.card];
+    if (c) { c.classList.add('active'); setTimeout(() => c.scrollIntoView({ behavior: 'smooth', block: 'center' }), 250); }
+  }
+});
 function openContact() {
   contactPage.classList.add('show'); landing.classList.add('hide');
   syncOverlayState();
@@ -1188,8 +1688,8 @@ sideMenu.querySelectorAll('[data-action]').forEach(btn => {
   btn.addEventListener('click', () => {
     const action = btn.dataset.action;
     closeSideMenu();
-    if (action === 'services') openServices();
-    else if (action === 'contact') openContact();
+    if (PAGES[action]) openPage(action);
+    else if (action === 'contact') openPage('contact');
     else if (action === 'login') {
       // If signed in, this acts as Sign Out; otherwise opens the auth panel
       if (currentSessionUser) { doSiteSignOut(); }
@@ -1201,6 +1701,7 @@ sideMenu.querySelectorAll('[data-action]').forEach(btn => {
 document.getElementById('ctaBtn').addEventListener('click', openContact);
 function closeContact() {
   contactPage.classList.remove('show');
+  setActiveTab(null);
   syncOverlayState();
   setTimeout(() => landing.classList.remove('hide'), 200);
 }
@@ -1208,11 +1709,7 @@ document.getElementById('closeBtn').addEventListener('click', closeContact);
 contactPage.addEventListener('click', e => { if (e.target === contactPage) closeContact(); });
 
 document.getElementById('welcomeBtn').addEventListener('click', openServices);
-function closeServices() {
-  servicesPage.classList.remove('show');
-  syncOverlayState();
-  setTimeout(() => landing.classList.remove('hide'), 200);
-}
+function closeServices() { closePages(); }
 document.getElementById('servicesBack').addEventListener('click', closeServices);
 
 document.querySelectorAll('.service-card').forEach(card => {
@@ -1242,7 +1739,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     if (document.body.classList.contains('menu-open')) closeSideMenu();
     if (contactPage.classList.contains('show')) closeContact();
-    if (servicesPage.classList.contains('show')) closeServices();
+    if (document.querySelector('#servicesPage.show, .sw-page.show')) closePages();
     if (authPage.classList.contains('show')) closeAuth();
   }
 });
@@ -1363,7 +1860,7 @@ function closeAuth() {
   authPage.classList.remove('show');
   syncOverlayState();
   setTimeout(() => {
-    if (!servicesPage.classList.contains('show') && !contactPage.classList.contains('show')) {
+    if (!servicesPage.classList.contains('show') && !document.querySelector('.sw-page.show') && !contactPage.classList.contains('show')) {
       landing.classList.remove('hide');
     }
   }, 200);
@@ -1488,68 +1985,165 @@ if (sbClient) {
 // If arriving from another page with #services or #contact, open that overlay
 (function handleEntryHash() {
   const h = (location.hash || '').toLowerCase();
-  if (h === '#services') { openServices(); if (typeof initHeroCanvas === 'function') setTimeout(initHeroCanvas, 60); }
-  else if (h === '#contact') openContact();
+  const name = h.replace('#', '');
+  if (PAGES[name]) openPage(name);
+  else if (name === 'contact') openContact();
 })();
 
 /* ═══════════════════════════ SERVICES HERO CANVAS ═══════════════════════════ */
+/* ═══════════════════════════ FLOW VISUAL ═══════════════════════════
+   Clean, corporate animated background: deep navy, flowing lines of light,
+   soft glows, and a few "data pulses" travelling along the lines.
+   Set HERO_MODE to 'video' to use hero.mp4 instead.                         */
+const HERO_MODE = 'visual';   // 'visual' or 'video'
+
+function createFlowVisual(canvas, opt) {
+  opt = opt || {};
+  const ctx = canvas.getContext('2d');
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const N = opt.lines || 26;
+  let w = 0, h = 0, dpr = 1;
+  const lines = Array.from({ length: N }, (_, i) => ({
+    off: i / (N - 1), speed: 0.75 + Math.random() * 0.5, amp: 0.85 + Math.random() * 0.3, ph: Math.random() * 6.28
+  }));
+  const pulses = Array.from({ length: opt.pulses || 5 }, () => ({
+    line: Math.floor(N * 0.2 + Math.random() * N * 0.6), x: Math.random(), v: 0.0009 + Math.random() * 0.0012
+  }));
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = canvas.clientWidth; h = canvas.clientHeight;
+    canvas.width = Math.max(1, w * dpr); canvas.height = Math.max(1, h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  const bandY = opt.bandY || 0.6, tilt = opt.tilt == null ? 0.22 : opt.tilt;
+  function yAt(L, x, t) {
+    const u = x / w;
+    const spread = h * 0.24 * (0.55 + 0.45 * Math.sin(u * Math.PI * 1.25 + t * 0.18));
+    return h * bandY + (L.off - 0.5) * spread
+      + Math.sin(u * 2.1 * Math.PI + t * 0.32 * L.speed + L.off * 1.8 + L.ph * 0.15) * h * 0.06 * L.amp
+      + Math.sin(u * 4.7 + t * 0.21 + L.off * 2.6) * h * 0.025
+      + (0.5 - u) * h * tilt;
+  }
+  function frame(now) {
+    const t = now / 1000;
+    if (!(opt.paused && opt.paused())) {
+      if (canvas.clientWidth !== w || canvas.clientHeight !== h) size();
+      ctx.globalCompositeOperation = 'source-over';
+      const bg = ctx.createLinearGradient(0, 0, w, h);
+      bg.addColorStop(0, '#020814'); bg.addColorStop(0.55, '#04111f'); bg.addColorStop(1, '#071d2e');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+      // soft drifting glows
+      const glow = (x, y, r, c) => { const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, c); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h); };
+      glow(w * (0.7 + Math.sin(t * 0.07) * 0.05), h * (0.45 + Math.cos(t * 0.05) * 0.05), Math.max(w, h) * 0.55, 'rgba(20,105,170,0.22)');
+      glow(w * 0.18, h * 0.9, Math.max(w, h) * 0.45, 'rgba(30,150,95,0.09)');
+      // flowing lines
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.lineWidth = 1;
+      const step = Math.max(6, w / 220);
+      for (const L of lines) {
+        const center = 1 - Math.abs(L.off - 0.5) * 2;
+        const a = 0.07 + 0.23 * center;
+        const r = Math.round(70 + 30 * L.off), g = Math.round(150 + 60 * L.off), b = Math.round(255 - 70 * L.off);
+        const grad = ctx.createLinearGradient(0, 0, w, 0);
+        grad.addColorStop(0, `rgba(${r},${g},${b},0)`);
+        grad.addColorStop(0.3, `rgba(${r},${g},${b},${a})`);
+        grad.addColorStop(0.75, `rgba(${r},${g},${b},${a * 1.25})`);
+        grad.addColorStop(1, `rgba(${r},${g},${b},0)`);
+        ctx.strokeStyle = grad;
+        ctx.beginPath();
+        for (let x = -step; x <= w + step; x += step) { const y = yAt(L, x, t); x < 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); }
+        ctx.stroke();
+      }
+      // data pulses
+      for (const p of pulses) {
+        if (!reduce) { p.x += p.v; if (p.x > 1.05) { p.x = -0.05; p.line = Math.floor(N * 0.2 + Math.random() * N * 0.6); } }
+        const x = p.x * w, y = yAt(lines[p.line], x, t);
+        const fade = Math.sin(Math.min(Math.max(p.x, 0), 1) * Math.PI);
+        const g = ctx.createRadialGradient(x, y, 0, x, y, 22);
+        g.addColorStop(0, `rgba(150,220,255,${0.55 * fade})`); g.addColorStop(1, 'rgba(150,220,255,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 22, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = `rgba(235,250,255,${0.9 * fade})`; ctx.beginPath(); ctx.arc(x, y, 1.6, 0, Math.PI * 2); ctx.fill();
+      }
+      // vignette
+      ctx.globalCompositeOperation = 'source-over';
+      const v = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.35, w / 2, h / 2, Math.max(w, h) * 0.8);
+      v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.45)');
+      ctx.fillStyle = v; ctx.fillRect(0, 0, w, h);
+    }
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  size(); requestAnimationFrame(frame);
+}
+
 function initHeroCanvas() {
   const hc = document.getElementById('heroCanvas');
-  if (!hc) return;
-  const hx = hc.getContext('2d');
-  let HW, HH, hT = 0;
-  function hResize() { HW = hc.width = hc.offsetWidth; HH = hc.height = hc.offsetHeight; }
-  const orb = { x: 0.5, y: 0.5, r: 0 };
-  const rays = [];
-  for (let i = 0; i < 220; i++) {
-    rays.push({ angle: Math.random()*Math.PI*2, speed: Math.random()*2.2+0.6, len: Math.random()*180+40,
-      life: Math.random(), maxLife: Math.random()*0.6+0.4, r: Math.random()*1.2+0.2, alpha: Math.random()*0.7+0.2 });
+  if (!hc || hc.dataset.started) return;
+  hc.dataset.started = '1';
+  if (HERO_MODE === 'visual') {
+    createFlowVisual(hc, { bandY: 0.62, tilt: 0.2, paused: () => !servicesPage.classList.contains('show') });
   }
-  const hParticles = [];
-  for (let i = 0; i < 80; i++) {
-    hParticles.push({ x: Math.random(), y: Math.random(), r: Math.random()*1.4+0.3,
-      vx: (Math.random()-0.5)*0.3, vy: (Math.random()-0.5)*0.3, alpha: Math.random()*0.4+0.1, pulse: Math.random()*Math.PI*2 });
-  }
-  function drawHero() {
-    hT++; hx.clearRect(0,0,HW,HH);
-    const bgG = hx.createLinearGradient(0,0,HW,HH); bgG.addColorStop(0,'#060d06'); bgG.addColorStop(1,'#0a160a');
-    hx.fillStyle = bgG; hx.fillRect(0,0,HW,HH);
-    const ox = HW*orb.x + Math.sin(hT*0.008)*18, oy = HH*orb.y + Math.cos(hT*0.006)*12;
-    orb.r = Math.min(HW,HH)*0.28;
-    [{r:orb.r*2.8,a:0.06},{r:orb.r*2.0,a:0.1},{r:orb.r*1.4,a:0.18}].forEach(g => {
-      const grd = hx.createRadialGradient(ox,oy,0,ox,oy,g.r);
-      grd.addColorStop(0,`rgba(52,199,89,${g.a})`); grd.addColorStop(1,'rgba(52,199,89,0)');
-      hx.fillStyle = grd; hx.beginPath(); hx.arc(ox,oy,g.r,0,Math.PI*2); hx.fill();
-    });
-    rays.forEach(ray => {
-      ray.life += 0.012*ray.speed;
-      if (ray.life > ray.maxLife) { ray.life=0; ray.angle=Math.random()*Math.PI*2; ray.speed=Math.random()*2.2+0.6; ray.len=Math.random()*180+40; ray.maxLife=Math.random()*0.6+0.4; }
-      const prog = ray.life/ray.maxLife, dist = prog*ray.len*(orb.r/100);
-      const px = ox+Math.cos(ray.angle)*dist, py = oy+Math.sin(ray.angle)*dist, fade = Math.sin(prog*Math.PI);
-      hx.beginPath(); hx.arc(px,py,ray.r,0,Math.PI*2); hx.fillStyle=`rgba(52,199,89,${ray.alpha*fade})`; hx.fill();
-    });
-    const orbGrd = hx.createRadialGradient(ox-orb.r*0.2,oy-orb.r*0.2,0,ox,oy,orb.r);
-    orbGrd.addColorStop(0,'rgba(120,230,120,0.95)'); orbGrd.addColorStop(0.35,'rgba(52,199,89,0.85)');
-    orbGrd.addColorStop(0.75,'rgba(34,139,34,0.7)'); orbGrd.addColorStop(1,'rgba(10,60,10,0.4)');
-    hx.fillStyle = orbGrd; hx.beginPath(); hx.arc(ox,oy,orb.r,0,Math.PI*2); hx.fill();
-    const shimmer = hx.createRadialGradient(ox-orb.r*0.3,oy-orb.r*0.35,0,ox,oy,orb.r);
-    shimmer.addColorStop(0,`rgba(200,255,200,${0.15+0.08*Math.sin(hT*0.04)})`); shimmer.addColorStop(0.5,'rgba(200,255,200,0.04)'); shimmer.addColorStop(1,'rgba(0,0,0,0)');
-    hx.fillStyle = shimmer; hx.beginPath(); hx.arc(ox,oy,orb.r,0,Math.PI*2); hx.fill();
-    hParticles.forEach(p => {
-      p.x += p.vx/HW; p.y += p.vy/HH; p.pulse += 0.02;
-      if (p.x<0) p.x=1; if (p.x>1) p.x=0; if (p.y<0) p.y=1; if (p.y>1) p.y=0;
-      const a = p.alpha*(0.6+0.4*Math.sin(p.pulse));
-      hx.beginPath(); hx.arc(p.x*HW,p.y*HH,p.r,0,Math.PI*2); hx.fillStyle=`rgba(52,199,89,${a})`; hx.fill();
-    });
-    const scanY = ((hT*0.5)%HH);
-    const scanG = hx.createLinearGradient(0,scanY-40,0,scanY+40);
-    scanG.addColorStop(0,'rgba(52,199,89,0)'); scanG.addColorStop(0.5,'rgba(52,199,89,0.04)'); scanG.addColorStop(1,'rgba(52,199,89,0)');
-    hx.fillStyle = scanG; hx.fillRect(0,scanY-40,HW,80);
-    requestAnimationFrame(drawHero);
-  }
-  hResize(); window.addEventListener('resize', hResize); drawHero();
 }
-document.getElementById('welcomeBtn').addEventListener('click', () => { setTimeout(initHeroCanvas, 50); }, { once: true });
+
+/* ═══════════════════════════ HERO VIDEO ═══════════════════════════
+   If hero.mp4 exists next to this page it fades in over the animation. */
+const heroVideo = document.getElementById('heroVideo');
+const landingVideo = document.getElementById('landingVideo');
+if (HERO_MODE === 'video') {
+  [heroVideo, landingVideo].forEach(v => { if (v) { v.src = 'hero.mp4'; v.preload = 'auto'; v.play && v.play().catch(() => {}); } });
+  if (heroVideo) heroVideo.addEventListener('canplay', () => heroVideo.classList.add('ready'));
+  if (landingVideo) landingVideo.addEventListener('canplay', () => document.body.classList.add('has-video'));
+} else {
+  document.body.classList.add('flow-mode', 'has-video');
+  createFlowVisual(document.getElementById('landingFlow'), {
+    bandY: 0.66, tilt: 0.24, paused: () => document.body.classList.contains('overlay-open')
+  });
+}
+document.getElementById('seeServicesBtn').addEventListener('click', () => {
+  document.querySelector('#servicesPage .services-grid').scrollIntoView({ behavior: 'smooth' });
+});
+
+/* ═══════════════════════════ SHOP PRODUCTS ═══════════════════════════
+   Edit this list to manage the store.
+   amazon = main "Buy" link. ebay / tiktok are optional — leave "" if not sold there.
+   Set soldOut: true once an item sells on ANY platform (sold out everywhere).
+   image: a file next to this page (e.g. "products/router.jpg") or "" for a placeholder. */
+const PRODUCTS = [
+  { name: 'Sample Product 1', category: 'Tech', price: '$0.00', image: '', amazon: '#', ebay: '#', tiktok: '#', soldOut: false },
+  { name: 'Sample Product 2', category: 'Tech', price: '$0.00', image: '', amazon: '#', ebay: '#', tiktok: '',  soldOut: false },
+  { name: 'Sample Product 3', category: 'Home', price: '$0.00', image: '', amazon: '#', ebay: '',  tiktok: '#', soldOut: false },
+  { name: 'Sample Product 4', category: 'Tech', price: '$0.00', image: '', amazon: '#', ebay: '#', tiktok: '#', soldOut: true  }
+];
+function esc(t) { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+function renderShop(filter) {
+  const grid = document.getElementById('shopGrid'); grid.innerHTML = '';
+  PRODUCTS.filter(p => filter === 'All' || p.category === filter).forEach(p => {
+    const alt = (url, label) => url ? `<a class="alt" href="${url}" target="_blank" rel="noopener">${label}</a>` : `<span class="na" title="Not available on ${label}">${label} —</span>`;
+    const el = document.createElement('div');
+    el.className = 'product' + (p.soldOut ? ' is-sold' : '');
+    el.innerHTML = `
+      <div class="img">${p.image ? `<img src="${p.image}" alt="${esc(p.name)}">` : 'Product photo'}${p.soldOut ? '<span class="sold">SOLD OUT</span>' : ''}</div>
+      <div class="body">
+        <span class="cat">${esc(p.category)}</span>
+        <h4>${esc(p.name)}</h4>
+        <span class="price">${esc(p.price)}</span>
+        <div class="buy">
+          ${p.amazon ? `<a class="primary" href="${p.amazon}" target="_blank" rel="noopener">Buy on Amazon</a>` : '<span class="na">Not on Amazon</span>'}
+          <div class="row">${alt(p.ebay, 'eBay')}${alt(p.tiktok, 'TikTok')}</div>
+        </div>
+      </div>`;
+    grid.appendChild(el);
+  });
+}
+(function initShop() {
+  const cats = ['All', ...new Set(PRODUCTS.map(p => p.category))];
+  const f = document.getElementById('shopFilters');
+  cats.forEach((c, i) => {
+    const b = document.createElement('button'); b.textContent = c; if (!i) b.classList.add('active');
+    b.addEventListener('click', () => { f.querySelectorAll('button').forEach(x => x.classList.remove('active')); b.classList.add('active'); renderShop(c); });
+    f.appendChild(b);
+  });
+  renderShop('All');
+})();
 </script>
 </body>
 </html>
