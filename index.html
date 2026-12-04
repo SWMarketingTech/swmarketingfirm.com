@@ -798,6 +798,7 @@
   .top-tab:hover { background: rgba(34,139,34,0.09); color: var(--green); }
   .top-tab.active { background: var(--green); color: #fff; }
   .top-tab-dd { position: relative; }
+  .top-tabs-wrap { display: contents; }
   .top-tab-menu {
     position: absolute; top: calc(100% + 0.5rem); left: 0; min-width: 280px;
     background: #fff; border: 1px solid rgba(0,0,0,0.07); border-radius: 10px;
@@ -1018,14 +1019,25 @@
     .topbar { padding: 0.8rem 0.9rem; }
     .topbar .menu-actions { row-gap: 0.55rem; }
     .top-tabs {
-      display: grid; grid-template-columns: repeat(3, 1fr); width: 100%;
-      overflow: visible; border-radius: 16px; padding: 0.35rem; gap: 0.3rem;
+      display: flex; width: 100%; overflow-x: auto; overflow-y: hidden;
+      scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch;
+      border-radius: 999px; padding: 0.3rem 2rem 0.3rem 0.3rem; gap: 0.15rem;
+      -webkit-mask-image: linear-gradient(90deg, #000 78%, transparent 100%);
+              mask-image: linear-gradient(90deg, #000 78%, transparent 100%);
     }
+    .top-tabs.at-end { -webkit-mask-image: none; mask-image: none; padding-right: 0.3rem; }
+    .top-tabs-wrap { display: block; position: relative; width: 100%; }
+    .top-tabs-wrap::after {
+      content: '›'; position: absolute; right: 0.7rem; top: 50%; transform: translateY(-52%);
+      font-size: 1.4rem; font-weight: 700; color: var(--green); pointer-events: none; transition: opacity 0.3s;
+      text-shadow: 0 0 6px #fff;
+    }
+    .top-tabs-wrap.at-end::after { opacity: 0; }
     .top-tab-dd { display: contents; }
     .top-tab-menu { display: none; }
     .top-tab {
-      text-align: center; white-space: normal; line-height: 1.2;
-      font-size: 0.6rem; letter-spacing: 0.06em; padding: 0.62rem 0.25rem; border-radius: 11px;
+      flex: 0 0 auto; scroll-snap-align: start; white-space: nowrap;
+      font-size: 0.66rem; letter-spacing: 0.08em; padding: 0.6rem 0.85rem; border-radius: 999px;
     }
     .services-nav { min-height: var(--topbar-h, 150px); align-items: flex-start; padding: 0.8rem 0.9rem; }
     .services-back { margin-top: 0.7rem; }
@@ -1117,7 +1129,7 @@
     </button>
     <button class="side-menu-link" data-action="internet">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
-      Internet &amp; Wi-Fi Deals
+      Internet Offers
     </button>
     <button class="side-menu-link" data-action="crmgo">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
@@ -1150,7 +1162,7 @@
 <!-- TOP MENU BAR -->
 <div class="topbar">
   <div class="menu-actions">
-    <nav class="top-tabs" aria-label="Site sections">
+    <div class="top-tabs-wrap"><nav class="top-tabs" aria-label="Site sections">
       <div class="top-tab-dd">
         <button class="top-tab" data-page="services">IT &amp; Network ▾</button>
         <div class="top-tab-menu">
@@ -1162,11 +1174,11 @@
         </div>
       </div>
       <button class="top-tab" data-page="shop">Shop</button>
-      <button class="top-tab" data-page="internet">Internet Deals</button>
+      <button class="top-tab" data-page="internet">Internet</button>
       <button class="top-tab" data-page="crmgo">CRM GO</button>
       <button class="top-tab" data-page="consulting">Consulting</button>
       <button class="top-tab" data-page="contact">Contact</button>
-    </nav>
+    </nav></div>
     <button class="menu-login-btn" id="menuLoginBtn">
       <svg viewBox="0 0 24 24"><path d="M11 7L9.6 8.4l2.6 2.6H2v2h10.2l-2.6 2.6L11 17l5-5-5-5zm9 12h-8v2h8c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-8v2h8v14z"/></svg>
       Login
@@ -1475,7 +1487,7 @@
       <button class="services-back page-back">← Back</button>
     </nav>
     <div class="services-hero" style="padding-bottom:2.5rem">
-      <span class="services-hero-label">Internet &amp; Wi-Fi Deals</span>
+      <span class="services-hero-label">Internet Offers</span>
       <h1>Better Internet for Your <em>Home or Business</em></h1>
       <p style="margin-bottom:0">We partner with internet providers to connect you with discounted internet and Wi-Fi service. And since networks are what we do, we can help get it set up right.</p>
     </div>
@@ -1573,7 +1585,7 @@
         <div class="plain-card"><h4>Educational Courses <span class="soon-tag" style="margin-left:0.3rem">Coming Soon</span></h4><p>Training and workshops for teams.</p></div>
       </div>
       <div class="extra-card" style="margin-top:1rem">
-        <div><h4>Tech tips &amp; newsletter</h4><p>Informative videos on YouTube and TikTok. Newsletter coming soon.</p></div>
+        <div><h4>Tech tips &amp; newsletter <span class="soon-tag" style="margin-left:0.3rem">Coming Soon</span></h4><p>Informative videos on YouTube and TikTok. Newsletter coming soon.</p></div>
         <a class="outline-btn" href="https://www.youtube.com/@swmarketingfirm" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
       </div>
     </div>
@@ -2222,6 +2234,23 @@ if (HERO_MODE === 'video') {
 document.getElementById('seeServicesBtn').addEventListener('click', () => {
   document.querySelector('#servicesPage .services-grid').scrollIntoView({ behavior: 'smooth' });
 });
+
+/* Phone menu: hide the fade/arrow at the end of the row; gently "peek" once so people see it scrolls */
+(function menuScrollHint() {
+  const nav = document.querySelector('.top-tabs'), wrap = document.querySelector('.top-tabs-wrap');
+  if (!nav || !wrap) return;
+  const update = () => {
+    const end = nav.scrollLeft + nav.clientWidth >= nav.scrollWidth - 4;
+    nav.classList.toggle('at-end', end); wrap.classList.toggle('at-end', end);
+  };
+  nav.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update); update();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(update);
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && window.innerWidth <= 600 && nav.scrollWidth > nav.clientWidth + 4) {
+    setTimeout(() => { nav.scrollTo({ left: 70, behavior: 'smooth' }); setTimeout(() => nav.scrollTo({ left: 0, behavior: 'smooth' }), 700); }, 900);
+  }
+})();
 
 /* Keep inner-page headers as tall as the top menu (matters on phones where it wraps) */
 (function syncTopbarHeight() {
