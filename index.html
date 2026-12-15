@@ -20,6 +20,7 @@
   }
 
   html, body {
+    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility;
     height: 100%;
     font-family: 'Syne', sans-serif;
     background: var(--bg);
@@ -1103,6 +1104,31 @@
   .crm-steps b { font-family: 'Syne', sans-serif; color: #fff; font-size: 0.95rem; }
   @media (max-width: 900px) { .crm-who { grid-template-columns: 1fr; } }
   [hidden] { display: none !important; }
+
+  /* ── SERVICES: stats strip + card grid (replaces sliding bars) ── */
+  .svc-stats { background: linear-gradient(135deg, hsl(130,60%,24%) 0%, hsl(130,58%,30%) 100%); border-top: 3px solid hsl(130,62%,55%); box-shadow: 0 -6px 18px rgba(70,210,110,0.28); position: relative; color: #fff; padding: 2.8rem clamp(1.5rem, 6vw, 6rem); display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  .svc-stat { border-left: 2px solid rgba(255,255,255,0.45); padding-left: 1.2rem; }
+  .svc-stat b { display: block; font-family: 'Syne', sans-serif; font-size: clamp(2.1rem, 4.5vw, 3.4rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
+  .svc-stat span { display: block; margin-top: 0.6rem; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.8); }
+  .svc-section { padding: 4rem clamp(1.5rem, 6vw, 6rem) 3rem; background: #fff; scroll-margin-top: 90px; }
+  .svc-title { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(1.7rem, 3.4vw, 2.6rem); letter-spacing: -0.02em; line-height: 1.1; max-width: 720px; }
+  .svc-intro { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--gray); max-width: 620px; margin-top: 0.8rem; line-height: 1.6; }
+  .svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 2.2rem; }
+  .svc-card { border: 1px solid rgba(0,0,0,0.08); border-radius: 12px; padding: 1.8rem; background: #fff; transition: border-color .25s, box-shadow .25s, transform .25s; display: flex; flex-direction: column; scroll-margin-top: 110px; }
+  .svc-card:hover, .svc-card.active { border-color: var(--green); box-shadow: 0 14px 34px rgba(0,0,0,0.08); transform: translateY(-3px); }
+  .svc-ic { width: 46px; height: 46px; border-radius: 10px; background: rgba(34,139,34,0.09); color: var(--green); display: grid; place-items: center; margin-bottom: 1.2rem; }
+  .svc-ic svg { width: 24px; height: 24px; }
+  .svc-num { font-size: 0.62rem; letter-spacing: 0.25em; color: var(--green); font-weight: 700; }
+  .svc-card h3 { font-family: 'Syne', sans-serif; font-size: 1.15rem; font-weight: 800; margin: 0.35rem 0 0.6rem; line-height: 1.25; }
+  .svc-card p { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--gray); line-height: 1.55; flex: 1; }
+  .svc-card ul { list-style: none; margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .svc-card li { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.3rem 0.55rem; border-radius: 2px; background: #f2f5f2; color: #444; }
+  .svc-card.svc-cta { background: var(--green); color: #fff; border: none; justify-content: center; }
+  .svc-card.svc-cta h3 { font-size: 1.4rem; }
+  .svc-card.svc-cta p { color: rgba(255,255,255,0.85); flex: 0; }
+  .svc-card.svc-cta button { margin-top: 1.4rem; align-self: flex-start; background: #fff; color: var(--green); border: 0; padding: 0.8rem 1.6rem; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; border-radius: 2px; cursor: pointer; }
+  @media (max-width: 900px) { .svc-grid { grid-template-columns: 1fr 1fr; } .svc-stats { grid-template-columns: 1fr 1fr; row-gap: 2rem; } }
+  @media (max-width: 560px) { .svc-grid { grid-template-columns: 1fr; } .svc-section { padding-top: 3rem; } }
 </style>
 </head>
 <body>
@@ -1305,78 +1331,29 @@
       </div>
     </div>
 
-    <div class="services-grid">
-      <div class="service-card">
-        <div class="service-card-bg" style="background-image: url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&q=80');"></div>
-        <div class="service-card-content">
-          <div class="service-row">
-            <span class="service-num">01</span>
-            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
-            <h3>Network Engineering &amp; Telecom</h3>
-          </div>
-          <div class="service-expand">
-            <p>We program IP addresses, and we install, reboot, and program modems, routers, access points, and switches — so your internet and Wi-Fi run the way they should.</p>
-            <div class="service-tags"><span class="service-tag">Modems &amp; Routers</span><span class="service-tag">Access Points</span><span class="service-tag">Switches</span><span class="service-tag">IP Programming</span><span class="service-tag">Wi-Fi / Internet</span></div>
-          </div>
-        </div>
-      </div>
-      <div class="service-card">
-        <div class="service-card-bg" style="background-image: url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&q=80');"></div>
-        <div class="service-card-content">
-          <div class="service-row">
-            <span class="service-num">02</span>
-            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-            <h3>Troubleshooting &amp; Maintenance</h3>
-          </div>
-          <div class="service-expand">
-            <p>This is what we do. Something's down? We find the problem and fix it — then we reorganize and maintain your network so it stays up.</p>
-            <div class="service-tags"><span class="service-tag">Offline Devices</span><span class="service-tag">Cabling &amp; Ports</span><span class="service-tag">Rack Cleanup</span><span class="service-tag">Ongoing Maintenance</span></div>
-          </div>
-        </div>
-      </div>
-      <div class="service-card">
-        <div class="service-card-bg" style="background-image: url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=800&q=80');"></div>
-        <div class="service-card-content">
-          <div class="service-row">
-            <span class="service-num">03</span>
-            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-            <h3>Organizational Business Systems</h3>
-          </div>
-          <div class="service-expand">
-            <p>Your business runs on systems. We modify them, restructure them, and secure them so they work the way your team works.</p>
-            <div class="service-tags"><span class="service-tag">Restructuring</span><span class="service-tag">Modifications</span><span class="service-tag">Securing Systems</span><span class="service-tag">Workstations</span></div>
-          </div>
-        </div>
-      </div>
-      <div class="service-card">
-        <div class="service-card-bg" style="background-image: url('https://images.unsplash.com/photo-1533750349088-cd871a92f312?w=800&q=80');"></div>
-        <div class="service-card-content">
-          <div class="service-row">
-            <span class="service-num">04</span>
-            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            <h3>IT Business Consulting &amp; Security</h3>
-          </div>
-          <div class="service-expand">
-            <p>Opening, moving, or upgrading? We plan your network, recommend the right equipment, and help protect it.</p>
-            <div class="service-tags"><span class="service-tag">Network Planning</span><span class="service-tag">IT Security</span><span class="service-tag">Site Surveys</span><span class="service-tag">Equipment Advice</span></div>
-          </div>
-        </div>
-      </div>
-      <div class="service-card">
-        <div class="service-card-bg" style="background-image: url('https://images.unsplash.com/photo-1547658719-da2b51169166?w=800&q=80');"></div>
-        <div class="service-card-content">
-          <div class="service-row">
-            <span class="service-num">05</span>
-            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-            <h3>Software Development &amp; Servers</h3>
-          </div>
-          <div class="service-expand">
-            <p>When your business needs more than hardware, we write and set up servers and build applications.</p>
-            <div class="service-tags"><span class="service-tag">Writing Servers</span><span class="service-tag">App Development</span><span class="service-tag">Software Security</span></div>
-          </div>
-        </div>
-      </div>
+    <!-- ── BY THE NUMBERS ── -->
+    <div class="svc-stats" aria-label="SW by the numbers">
+      <!-- Edit these numbers as the company grows -->
+      <div class="svc-stat"><b>100+</b><span>Project orders completed</span></div>
+      <div class="svc-stat"><b>40+</b><span>Companies served</span></div>
+      <div class="svc-stat"><b>15+</b><span>Cities</span></div>
+      <div class="svc-stat"><b>24 hr</b><span>Response on requests</span></div>
     </div>
+
+    <!-- ── WHAT WE DO (card grid) ── -->
+    <section class="svc-section" id="svcSection">
+      <span class="services-hero-label">What we do</span>
+      <h2 class="svc-title">Network &amp; IT services built for growing businesses</h2>
+      <p class="svc-intro">From the modem to the last access point, we set up, fix, and maintain the systems your business runs on.</p>
+      <div class="svc-grid">
+        <div class="svc-card"><div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg></div><span class="svc-num">01</span><h3>Network Engineering &amp; Telecom</h3><p>We install and program modems, routers, access points, and switches, and set up IP addressing, so your internet and Wi-Fi run the way they should.</p><ul><li>Routers</li><li>Access points</li><li>Switches</li><li>Wi-Fi</li></ul></div>
+        <div class="svc-card"><div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div><span class="svc-num">02</span><h3>Troubleshooting &amp; Maintenance</h3><p>This is what we do. Something's down? We find the problem and fix it, then reorganize and maintain your network so it stays up.</p><ul><li>Offline devices</li><li>Cabling</li><li>Maintenance</li></ul></div>
+        <div class="svc-card"><div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div><span class="svc-num">03</span><h3>Organizational Business Systems</h3><p>We modify, restructure, and secure the systems your business runs on so they work the way your team works.</p><ul><li>Restructuring</li><li>Workstations</li><li>Security</li></ul></div>
+        <div class="svc-card"><div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><span class="svc-num">04</span><h3>IT Consulting &amp; Security</h3><p>Opening, moving, or upgrading? We plan your network, recommend the right equipment, and help protect it.</p><ul><li>Planning</li><li>Site surveys</li><li>IT security</li></ul></div>
+        <div class="svc-card"><div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div><span class="svc-num">05</span><h3>Software Development &amp; Servers</h3><p>When your business needs more than hardware, we write and set up servers and build applications.</p><ul><li>Servers</li><li>Apps</li></ul></div>
+        <div class="svc-card svc-cta"><h3>Not sure what you need?</h3><p>Tell us what's going on and we'll point you in the right direction.</p><button data-page="contact" data-subject="Service Request">Request service</button></div>
+      </div>
+    </section>
 
     <div class="services-extra">
       <div class="extra-card">
@@ -1804,7 +1781,7 @@ document.addEventListener('click', e => {
   openPage(el.dataset.page);
   if (el.dataset.subject) { const subj = document.getElementById('subject'); if (subj) subj.value = el.dataset.subject; }
   if (el.dataset.card !== undefined) {
-    const cards = document.querySelectorAll('#servicesPage .service-card');
+    const cards = document.querySelectorAll('#servicesPage .svc-card:not(.svc-cta)');
     cards.forEach(c => c.classList.remove('active'));
     const c = cards[+el.dataset.card];
     if (c) { c.classList.add('active'); setTimeout(() => c.scrollIntoView({ behavior: 'smooth', block: 'center' }), 250); }
@@ -2143,7 +2120,7 @@ function createFlowVisual(canvas, opt) {
     line: Math.floor(N * 0.2 + Math.random() * N * 0.6), x: Math.random(), v: 0.0009 + Math.random() * 0.0012
   }));
   function size() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, 3);
     w = canvas.clientWidth; h = canvas.clientHeight;
     canvas.width = Math.max(1, w * dpr); canvas.height = Math.max(1, h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -2232,7 +2209,7 @@ if (HERO_MODE === 'video') {
   });
 }
 document.getElementById('seeServicesBtn').addEventListener('click', () => {
-  document.querySelector('#servicesPage .services-grid').scrollIntoView({ behavior: 'smooth' });
+  document.getElementById('svcSection').scrollIntoView({ behavior: 'smooth' });
 });
 
 /* Phone menu: hide the fade/arrow at the end of the row; gently "peek" once so people see it scrolls */
