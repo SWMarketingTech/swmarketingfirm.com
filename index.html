@@ -1106,9 +1106,9 @@
   [hidden] { display: none !important; }
 
   /* ── SERVICES: stats strip + card grid (replaces sliding bars) ── */
-  .svc-stats { background: linear-gradient(135deg, hsl(130,60%,24%) 0%, hsl(130,58%,30%) 100%); border-top: 3px solid hsl(130,62%,55%); box-shadow: 0 -6px 18px rgba(70,210,110,0.28); position: relative; color: #fff; padding: 2.8rem clamp(1.5rem, 6vw, 6rem); display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  .svc-stats { cursor: default; background: linear-gradient(135deg, hsl(130,60%,24%) 0%, hsl(130,58%,30%) 100%); border-top: 3px solid hsl(130,62%,55%); box-shadow: 0 -6px 18px rgba(70,210,110,0.28); position: relative; color: #fff; padding: 2.8rem clamp(1.5rem, 6vw, 6rem); display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
   .svc-stat { border-left: 2px solid rgba(255,255,255,0.45); padding-left: 1.2rem; }
-  .svc-stat b { display: block; font-family: 'Syne', sans-serif; font-size: clamp(2.1rem, 4.5vw, 3.4rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
+  .svc-stat b { font-variant-numeric: tabular-nums; display: block; font-family: 'Syne', sans-serif; font-size: clamp(2.1rem, 4.5vw, 3.4rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
   .svc-stat span { display: block; margin-top: 0.6rem; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.8); }
   .svc-section { padding: 4rem clamp(1.5rem, 6vw, 6rem) 3rem; background: #fff; scroll-margin-top: 90px; }
   .svc-title { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(1.7rem, 3.4vw, 2.6rem); letter-spacing: -0.02em; line-height: 1.1; max-width: 720px; }
@@ -1129,6 +1129,12 @@
   .svc-card.svc-cta button { margin-top: 1.4rem; align-self: flex-start; background: #fff; color: var(--green); border: 0; padding: 0.8rem 1.6rem; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; border-radius: 2px; cursor: pointer; }
   @media (max-width: 900px) { .svc-grid { grid-template-columns: 1fr 1fr; } .svc-stats { grid-template-columns: 1fr 1fr; row-gap: 2rem; } }
   @media (max-width: 560px) { .svc-grid { grid-template-columns: 1fr; } .svc-section { padding-top: 3rem; } }
+
+  /* ── SCROLL REVEAL (fade-up as things come into view) ── */
+  .reveal:not(.in) { opacity: 0; }
+  .reveal.in { animation: swReveal 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  @keyframes swReveal { from { opacity: 0; translate: 0 32px; } to { opacity: 1; translate: 0 0; } }
+  @media (prefers-reduced-motion: reduce) { .reveal, .reveal:not(.in) { opacity: 1 !important; animation: none !important; } }
 </style>
 </head>
 <body>
@@ -2235,6 +2241,105 @@ document.getElementById('seeServicesBtn').addEventListener('click', () => {
   const set = () => document.documentElement.style.setProperty('--topbar-h', tb.offsetHeight + 'px');
   set(); window.addEventListener('resize', set);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(set);
+})();
+
+/* ═══════════════════════════ STATS COUNTER ═══════════════════════════
+   Counts each number up from 0 when the stats strip comes into view on the
+   services page. The final values are whatever is written in the HTML. */
+(function statsCounter() {
+  const nums = [...document.querySelectorAll('.svc-stat b')];
+  if (!nums.length) return;
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const items = nums.map(el => {
+    const m = el.textContent.trim().match(/^(\D*)(\d+)(.*)$/);
+    return m ? { el, pre: m[1], target: +m[2], post: m[3], final: el.textContent } : null;
+  }).filter(Boolean);
+  let done = false, raf = null, running = false;
+  const strip = document.querySelector('.svc-stats');
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  function animate() {
+    done = true; running = true;
+    const start = performance.now(), dur = 1800;
+    const tick = now => {
+      const t = Math.min(1, (now - start) / dur);
+      items.forEach(i => { i.el.textContent = i.pre + Math.round(i.target * ease(t)) + i.post; });
+      if (t < 1) raf = requestAnimationFrame(tick); else { items.forEach(i => i.el.textContent = i.final); running = false; }
+    };
+    raf = requestAnimationFrame(tick);
+  }
+  function check() {
+    if (reduce || !servicesPage.classList.contains('show')) return;
+    const r = strip.getBoundingClientRect();
+    const inView = r.top < innerHeight * 0.9 && r.bottom > innerHeight * 0.1;
+    const gone = r.bottom < 0 || r.top > innerHeight;
+    if (gone && done && !running) { reset(); return; }   // scrolled away: get ready to replay
+    if (inView && !done) animate();                       // scrolled to: count up
+  }
+  function reset() {
+    if (reduce) return;
+    cancelAnimationFrame(raf); done = false; running = false;
+    items.forEach(i => { i.el.textContent = i.pre + '0' + i.post; });
+  }
+  servicesPage.addEventListener('scroll', check, { passive: true });
+  // Replay when the cursor moves onto the strip (or it's tapped on a phone)
+  strip.addEventListener('mouseenter', () => {
+    if (reduce || running) return;
+    reset(); animate();
+  });
+  window.addEventListener('resize', check);
+  // Replay each time the services page is opened
+  new MutationObserver(() => {
+    if (servicesPage.classList.contains('show')) { reset(); setTimeout(check, 450); }
+  }).observe(servicesPage, { attributes: true, attributeFilter: ['class'] });
+  if (servicesPage.classList.contains('show')) { reset(); setTimeout(check, 450); }
+})();
+
+/* ═══════════════════════════ SCROLL REVEAL ═══════════════════════════
+   Items fade up as they scroll into view on the inner pages; side-by-side
+   items come in one after another. Replays each time a page is opened. */
+(function scrollReveal() {
+  const SELECTOR = [
+    '.hero-overlay-text > *',
+    '.services-hero:not(.services-hero-full) > *',
+    '.svc-section > .services-hero-label', '.svc-title', '.svc-intro', '.svc-card',
+    '.services-extra .extra-card',
+    '.mkt-strip > .services-hero-label', '.mkt-strip > h2', '.mkt-strip > p', '.mkt-card',
+    '.services-cta > *',
+    '.page-section h2', '.page-section > .sub', '.plain-card', '.info-box', '.soon-panel',
+    '.page-section > .extra-card', '.feat', '.crm-steps li', '.crm-hero > *', '.crm-access > *'
+  ].join(',');
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pages = Object.values(PAGES);
+  pages.forEach(pg => pg.querySelectorAll(SELECTOR).forEach(el => el.classList.add('reveal')));
+  if (reduce) { document.querySelectorAll('.reveal').forEach(el => el.classList.add('in')); return; }
+
+  function reveal(pg) {
+    if (!pg.classList.contains('show')) return;
+    // Items that have dropped back below the screen (user scrolled up) reset,
+    // so they animate again the next time the page is scrolled down.
+    pg.querySelectorAll('.reveal.in').forEach(el => {
+      if (el.getBoundingClientRect().top > innerHeight) el.classList.remove('in');
+    });
+    let batch = 0;
+    pg.querySelectorAll('.reveal:not(.in)').forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top < innerHeight * 0.92 && r.bottom > 0) {
+        el.style.animationDelay = Math.min(batch++ * 90, 450) + 'ms';
+        el.classList.add('in');
+      }
+    });
+  }
+  pages.forEach(pg => {
+    pg.addEventListener('scroll', () => reveal(pg), { passive: true });
+    new MutationObserver(() => {
+      if (pg.classList.contains('show')) {
+        pg.querySelectorAll('.reveal.in').forEach(el => el.classList.remove('in'));
+        setTimeout(() => reveal(pg), 60);
+      }
+    }).observe(pg, { attributes: true, attributeFilter: ['class'] });
+    if (pg.classList.contains('show')) reveal(pg);
+  });
+  window.addEventListener('resize', () => pages.forEach(reveal));
 })();
 
 /* ═══════════════════════════ SHOP PRODUCTS ═══════════════════════════
